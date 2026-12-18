@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabula: thank you for testing</title>
+<meta name="description" content="Thank you for testing Tabula. Report a problem or ask a question.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --accent:#2f5d8a; --accent-hover:#284f75; --bg:#f6f6f4; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --accent:#6f9fd0; --accent-hover:#88b2dc; --bg:#1b1b1d; --card:#252528; --text:#ececee; --muted:#a0a0a6; --line:#38383c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  header { max-width:640px; margin:0 auto; padding:20px 20px 0; display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:18px; }
+  .brand img { width:32px; height:32px; border-radius:7px; }
+  .langs { display:flex; gap:2px; flex-wrap:wrap; }
+  .langs button { border:0; background:none; color:var(--muted); font:inherit; font-size:14px; padding:4px 7px; border-radius:6px; cursor:pointer; }
+  .langs button:hover { color:var(--text); }
+  .langs button[aria-pressed="true"] { color:var(--accent); font-weight:600; }
+  main { max-width:640px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:32px; line-height:1.2; margin:28px 0 12px; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:20px; }
+  h2 { font-size:19px; margin:0 0 6px; }
+  .card > p { margin:0 0 18px; color:var(--muted); }
+  label { display:block; font-size:14px; font-weight:500; margin:14px 0 5px; }
+  .opt { color:var(--muted); font-weight:400; }
+  input, select, textarea { width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  textarea { min-height:140px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:transparent; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } h1 { font-size:26px; } }
+  .hp { position:absolute; left:-5000px; }
+  button.send { margin-top:20px; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:11px 20px; font:inherit; font-weight:600; cursor:pointer; }
+  button.send:hover { background:var(--accent-hover); }
+  button.send:disabled { opacity:.6; cursor:default; }
+  .status { margin-top:14px; font-size:15px; }
+  .status.ok { color:#2e7d4f; } .status.err { color:#b3261e; }
+  a { color:var(--accent); }
+  .mail { font-size:17px; font-weight:600; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:36px; }
+  .q { margin-top:22px; } .q:first-of-type { margin-top:4px; }
+  .q > .ql { font-size:15px; font-weight:600; margin-bottom:8px; display:block; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+  @media (max-width:520px) { .choices { grid-template-columns:1fr; } }
+  .choices label { display:flex; align-items:center; gap:8px; font-weight:400; margin:0; font-size:15px; cursor:pointer; }
+  .choices input { width:auto; margin:0; accent-color:var(--accent); }
+  .choices input.othertext { flex:1; padding:5px 8px; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.png" alt="">Tabula</div>
+  <nav class="langs" id="langs" aria-label="Language"></nav>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <section class="card">
+    <h2 data-t="svTitle"></h2>
+    <p data-t="svIntro"></p>
+    <form id="survey" novalidate>
+      <div class="q"><span class="ql" data-t="q1"></span><div class="choices" data-list="q1o" data-name="uses" data-type="checkbox" data-other="1"></div></div>
+      <div class="q"><span class="ql" data-t="q2"></span><div class="choices" data-list="q2o" data-name="favorite" data-type="checkbox"></div></div>
+      <div class="q"><span class="ql" data-t="q3"></span><div class="choices" data-list="q3o" data-name="real_project" data-type="radio"></div></div>
+      <div class="q"><label class="ql" for="wish" data-t="q4"></label><textarea id="wish" name="wish" style="min-height:90px" data-ph="q4ph"></textarea></div>
+      <div class="q"><span class="ql" data-t="q5"></span><div class="choices" data-list="q5o" data-name="industry" data-type="checkbox" data-other="1"></div></div>
+      <label for="sv_email"><span data-t="email"></span> <span class="opt" data-t="optional"></span></label>
+      <input id="sv_email" name="email" type="email" autocomplete="email" data-ph="svEmailPh">
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit" data-t="svSend"></button>
+      <div class="status" id="svStatus" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 data-t="formTitle"></h2>
+    <p data-t="formIntro"></p>
+    <form id="form" novalidate>
+      <label for="kind" data-t="kind"></label>
+      <select id="kind" name="kind">
+        <option value="Problem" data-t="kindBug"></option>
+        <option value="Question" data-t="kindQuestion"></option>
+        <option value="Idea" data-t="kindIdea"></option>
+      </select>
+      <label for="message" data-t="message"></label>
+      <textarea id="message" name="message" required data-ph="messagePh"></textarea>
+      <div class="row">
+        <div><label for="name"><span data-t="name"></span> <span class="opt" data-t="optional"></span></label><input id="name" name="name" autocomplete="name"></div>
+        <div><label for="email"><span data-t="email"></span> <span class="opt" data-t="optional"></span></label><input id="email" name="email" type="email" autocomplete="email" data-ph="emailPh"></div>
+      </div>
+      <div class="row">
+        <div><label for="os" data-t="os"></label>
+          <select id="os" name="os"><option>Mac</option><option>Windows</option><option value="Other" data-t="other"></option></select></div>
+        <div><label for="version"><span data-t="version"></span> <span class="opt" data-t="optional"></span></label><input id="version" name="version" data-ph="versionPh"></div>
+      </div>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit" data-t="send"></button>
+      <div class="status" id="status" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 data-t="mailTitle"></h2>
+    <p data-t="mailIntro"></p>
+    <a class="mail" id="mailLink" href="#"></a>
+  </section>
+
+  <footer data-t="footer"></footer>
+</main>
+
+<script>
+// ---- Settings: fill these in ----
+const FEEDBACK_EMAIL = "tabula@rivierahomes.net";   // shown on the page and used as fallback
+const FORM_ENDPOINT = "https://formspree.io/f/xljnwwke";                         // e.g. "https://formspree.io/f/abcdwxyz". Empty = form opens the tester's email app.
+
+const T = {
+  en: { _name:"English",
+    svTitle:"Quick survey (2 minutes)", svIntro:"Five short questions that help us decide what to build next.",
+    q1:"What do you use for schedules today?", q1o:["Revit schedules","Excel or Google Sheets","Word or InDesign","AutoCAD tables","Bluebeam","Other:"],
+    q2:"Which features did you enjoy most?", q2o:["Editing in the table","Templates for new schedules","Schedule and spec book PDFs","Product library","Snapshots and issued sets","Import from Excel or Revit","Working with Claude (AI)"],
+    q3:"Would you use Tabula on a real project?", q3o:["Yes, now","Yes, once a few things are added","Not yet"],
+    q4:"What one thing would you add or change?", q4ph:"Anything goes",
+    q5:"Which industry do you work in?", q5o:["Architecture", "Interior design", "Lighting design", "Construction / general contractor", "MEP engineering", "Specification writing", "FF&E / procurement", "Owner / developer / facilities", "Other:"],
+    svEmailPh:"If you'd like us to follow up", svSend:"Send answers", svSent:"Thank you! Your answers were sent.",
+    title:"Thank you for testing Tabula",
+    lead:"Tabula is still young, so everything you notice helps. Tell us about anything that breaks, confuses you, or that you wish it did.",
+    formTitle:"Send feedback", formIntro:"No account needed. We read every message.",
+    kind:"What is it about?", kindBug:"Something isn't working", kindQuestion:"A question", kindIdea:"An idea or suggestion",
+    message:"Message", messagePh:"What happened, and what did you expect? Steps to repeat it help a lot.",
+    name:"Name", email:"Email", emailPh:"So we can reply", optional:"(optional)",
+    os:"Computer", other:"Other", version:"Tabula version", versionPh:"e.g. 0.7.1 (Tabula › About)",
+    send:"Send", sending:"Sending…", sent:"Thank you! Your message was sent.", failed:"Sorry, it didn't send. Please email us instead.",
+    needMessage:"Please write a message first.", mailOpened:"Your email app should open with the message ready to send.",
+    mailTitle:"Prefer email?", mailIntro:"Write to us directly, and attach screenshots if you can.",
+    footer:"Tabula is open source, made for architects and interior designers." },
+  it: { _name:"Italiano",
+    svTitle:"Sondaggio veloce (2 minuti)", svIntro:"Cinque domande brevi che ci aiutano a decidere cosa sviluppare.",
+    q1:"Cosa usi oggi per gli abachi?", q1o:["Abachi di Revit","Excel o Google Fogli","Word o InDesign","Tabelle di AutoCAD","Bluebeam","Altro:"],
+    q2:"Quali funzioni ti sono piaciute di più?", q2o:["Modificare nella tabella","Modelli per nuovi abachi","PDF di abachi e capitolati","Libreria prodotti","Snapshot ed emissioni","Importare da Excel o Revit","Lavorare con Claude (IA)"],
+    q3:"Useresti Tabula su un progetto reale?", q3o:["Sì, da subito","Sì, quando avrà qualcosa in più","Non ancora"],
+    q4:"Cosa aggiungeresti o cambieresti?", q4ph:"Qualsiasi cosa",
+    q5:"In quale settore lavori?", q5o:["Architettura", "Interior design", "Progettazione illuminotecnica", "Costruzione / impresa", "Ingegneria impiantistica (MEP)", "Redazione di capitolati", "Arredi (FF&E) / acquisti", "Committenza / sviluppo / facility", "Altro:"],
+    svEmailPh:"Se vuoi che ti ricontattiamo", svSend:"Invia risposte", svSent:"Grazie! Le risposte sono state inviate.",
+    title:"Grazie per aver provato Tabula",
+    lead:"Tabula è ancora giovane, quindi ogni cosa che noti ci aiuta. Raccontaci cosa non funziona, cosa ti confonde o cosa vorresti che facesse.",
+    formTitle:"Invia un commento", formIntro:"Non serve un account. Leggiamo ogni messaggio.",
+    kind:"Di cosa si tratta?", kindBug:"Qualcosa non funziona", kindQuestion:"Una domanda", kindIdea:"Un'idea o un suggerimento",
+    message:"Messaggio", messagePh:"Cosa è successo e cosa ti aspettavi? I passaggi per ripeterlo aiutano molto.",
+    name:"Nome", email:"Email", emailPh:"Per poterti rispondere", optional:"(facoltativo)",
+    os:"Computer", other:"Altro", version:"Versione di Tabula", versionPh:"es. 0.7.1 (Tabula › Informazioni)",
+    send:"Invia", sending:"Invio…", sent:"Grazie! Il messaggio è stato inviato.", failed:"Spiacenti, l'invio non è riuscito. Scrivici per email.",
+    needMessage:"Scrivi prima un messaggio.", mailOpened:"Dovrebbe aprirsi la tua app email con il messaggio pronto.",
+    mailTitle:"Preferisci l'email?", mailIntro:"Scrivici direttamente e, se puoi, allega degli screenshot.",
+    footer:"Tabula è open source, pensata per architetti e interior designer." },
+  es: { _name:"Español",
+    svTitle:"Encuesta rápida (2 minutos)", svIntro:"Cinco preguntas cortas que nos ayudan a decidir qué hacer a continuación.",
+    q1:"¿Qué usas hoy para las tablas de planificación?", q1o:["Tablas de Revit","Excel o Google Sheets","Word o InDesign","Tablas de AutoCAD","Bluebeam","Otro:"],
+    q2:"¿Qué funciones te gustaron más?", q2o:["Editar en la tabla","Plantillas para nuevas tablas","PDF de tablas y pliegos","Biblioteca de productos","Instantáneas y emisiones","Importar desde Excel o Revit","Trabajar con Claude (IA)"],
+    q3:"¿Usarías Tabula en un proyecto real?", q3o:["Sí, ya","Sí, cuando tenga algunas cosas más","Todavía no"],
+    q4:"¿Qué añadirías o cambiarías?", q4ph:"Lo que sea",
+    q5:"¿En qué sector trabajas?", q5o:["Arquitectura", "Interiorismo", "Diseño de iluminación", "Construcción / contratista", "Ingeniería de instalaciones (MEP)", "Redacción de pliegos", "Mobiliario (FF&E) / compras", "Propiedad / promoción / facilities", "Otro:"],
+    svEmailPh:"Si quieres que te contactemos", svSend:"Enviar respuestas", svSent:"¡Gracias! Tus respuestas se han enviado.",
+    title:"Gracias por probar Tabula",
+    lead:"Tabula aún es joven, así que todo lo que notes nos ayuda. Cuéntanos qué falla, qué te confunde o qué te gustaría que hiciera.",
+    formTitle:"Enviar comentarios", formIntro:"No hace falta una cuenta. Leemos todos los mensajes.",
+    kind:"¿De qué se trata?", kindBug:"Algo no funciona", kindQuestion:"Una pregunta", kindIdea:"Una idea o sugerencia",
+    message:"Mensaje", messagePh:"¿Qué pasó y qué esperabas? Los pasos para repetirlo ayudan mucho.",
+    name:"Nombre", email:"Correo", emailPh:"Para poder responderte", optional:"(opcional)",
+    os:"Ordenador", other:"Otro", version:"Versión de Tabula", versionPh:"p. ej. 0.7.1 (Tabula › Acerca de)",
+    send:"Enviar", sending:"Enviando…", sent:"¡Gracias! Tu mensaje se ha enviado.", failed:"Lo sentimos, no se pudo enviar. Escríbenos por correo.",
+    needMessage:"Escribe primero un mensaje.", mailOpened:"Debería abrirse tu app de correo con el mensaje listo.",
+    mailTitle:"¿Prefieres el correo?", mailIntro:"Escríbenos directamente y, si puedes, adjunta capturas de pantalla.",
+    footer:"Tabula es de código abierto, pensada para arquitectos e interioristas." },
+  ca: { _name:"Català",
+    svTitle:"Enquesta ràpida (2 minuts)", svIntro:"Cinc preguntes curtes que ens ajuden a decidir què fer a continuació.",
+    q1:"Què fas servir avui per a les taules de planificació?", q1o:["Taules de Revit","Excel o Google Sheets","Word o InDesign","Taules d'AutoCAD","Bluebeam","Altre:"],
+    q2:"Quines funcions t'han agradat més?", q2o:["Editar a la taula","Plantilles per a noves taules","PDF de taules i plecs","Biblioteca de productes","Instantànies i emissions","Importar des d'Excel o Revit","Treballar amb Claude (IA)"],
+    q3:"Faries servir Tabula en un projecte real?", q3o:["Sí, ja","Sí, quan tingui algunes coses més","Encara no"],
+    q4:"Què hi afegiries o canviaries?", q4ph:"El que sigui",
+    q5:"En quin sector treballes?", q5o:["Arquitectura", "Interiorisme", "Disseny d'il·luminació", "Construcció / contractista", "Enginyeria d'instal·lacions (MEP)", "Redacció de plecs", "Mobiliari (FF&E) / compres", "Propietat / promoció / facilities", "Altre:"],
+    svEmailPh:"Si vols que et contactem", svSend:"Envia les respostes", svSent:"Gràcies! Les respostes s'han enviat.",
+    title:"Gràcies per provar Tabula",
+    lead:"Tabula encara és jove, així que tot el que vegis ens ajuda. Explica'ns què falla, què et confon o què t'agradaria que fes.",
+    formTitle:"Envia comentaris", formIntro:"No cal cap compte. Llegim tots els missatges.",
+    kind:"De què es tracta?", kindBug:"Alguna cosa no funciona", kindQuestion:"Una pregunta", kindIdea:"Una idea o suggeriment",
+    message:"Missatge", messagePh:"Què ha passat i què esperaves? Els passos per repetir-ho ajuden molt.",
+    name:"Nom", email:"Correu", emailPh:"Per poder respondre't", optional:"(opcional)",
+    os:"Ordinador", other:"Altre", version:"Versió de Tabula", versionPh:"p. ex. 0.7.1 (Tabula › Quant a)",
+    send:"Envia", sending:"S'està enviant…", sent:"Gràcies! El missatge s'ha enviat.", failed:"Ho sentim, no s'ha pogut enviar. Escriu-nos per correu.",
+    needMessage:"Escriu primer un missatge.", mailOpened:"S'hauria d'obrir la teva app de correu amb el missatge a punt.",
+    mailTitle:"Prefereixes el correu?", mailIntro:"Escriu-nos directament i, si pots, adjunta captures de pantalla.",
+    footer:"Tabula és de codi obert, pensada per a arquitectes i interioristes." },
+  fr: { _name:"Français",
+    svTitle:"Petit sondage (2 minutes)", svIntro:"Cinq questions courtes qui nous aident à décider quoi développer ensuite.",
+    q1:"Qu'utilisez-vous aujourd'hui pour vos nomenclatures ?", q1o:["Nomenclatures Revit","Excel ou Google Sheets","Word ou InDesign","Tableaux AutoCAD","Bluebeam","Autre :"],
+    q2:"Quelles fonctions avez-vous préférées ?", q2o:["Modifier dans le tableau","Modèles pour nouvelles nomenclatures","PDF de nomenclatures et de cahiers des charges","Bibliothèque de produits","Instantanés et diffusions","Importer depuis Excel ou Revit","Travailler avec Claude (IA)"],
+    q3:"Utiliseriez-vous Tabula sur un vrai projet ?", q3o:["Oui, dès maintenant","Oui, avec quelques ajouts","Pas encore"],
+    q4:"Que voudriez-vous ajouter ou changer ?", q4ph:"Tout est bienvenu",
+    q5:"Dans quel secteur travaillez-vous ?", q5o:["Architecture", "Architecture d'intérieur", "Conception lumière", "Construction / entreprise générale", "Ingénierie fluides (MEP)", "Rédaction de CCTP", "Mobilier (FF&E) / achats", "Maîtrise d'ouvrage / promotion / exploitation", "Autre :"],
+    svEmailPh:"Si vous souhaitez une réponse", svSend:"Envoyer les réponses", svSent:"Merci ! Vos réponses ont été envoyées.",
+    title:"Merci de tester Tabula",
+    lead:"Tabula est encore jeune, alors tout ce que vous remarquez nous aide. Dites-nous ce qui ne marche pas, ce qui vous perturbe ou ce que vous aimeriez qu'il fasse.",
+    formTitle:"Envoyer un commentaire", formIntro:"Aucun compte nécessaire. Nous lisons chaque message.",
+    kind:"De quoi s'agit-il ?", kindBug:"Quelque chose ne fonctionne pas", kindQuestion:"Une question", kindIdea:"Une idée ou une suggestion",
+    message:"Message", messagePh:"Que s'est-il passé et qu'attendiez-vous ? Les étapes pour le reproduire aident beaucoup.",
+    name:"Nom", email:"E-mail", emailPh:"Pour pouvoir vous répondre", optional:"(facultatif)",
+    os:"Ordinateur", other:"Autre", version:"Version de Tabula", versionPh:"ex. 0.7.1 (Tabula › À propos)",
+    send:"Envoyer", sending:"Envoi…", sent:"Merci ! Votre message a été envoyé.", failed:"Désolé, l'envoi a échoué. Écrivez-nous par e-mail.",
+    needMessage:"Écrivez d'abord un message.", mailOpened:"Votre app de messagerie devrait s'ouvrir avec le message prêt.",
+    mailTitle:"Vous préférez l'e-mail ?", mailIntro:"Écrivez-nous directement et joignez des captures d'écran si possible.",
+    footer:"Tabula est open source, conçu pour les architectes et les architectes d'intérieur." }
+};
+
+let lang = "en";
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("tabula-lang"); if (s && T[s]) return s; } catch {}
+  for (const l of navigator.languages || [navigator.language]) { const c = (l || "").slice(0,2).toLowerCase(); if (T[c]) return c; }
+  return "en";
+}
+function apply(l) {
+  lang = l; const t = T[l];
+  document.documentElement.lang = l;
+  document.title = t.title + " · Tabula";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.querySelectorAll("[data-list]").forEach(box => {
+    const en = T.en[box.dataset.list], items = t[box.dataset.list], typ = box.dataset.type, nm = box.dataset.name;
+    const checked = new Set([...box.querySelectorAll("input:checked")].map(i => i.value));
+    box.textContent = "";
+    items.forEach((label, i) => {
+      const isOther = box.dataset.other && i === items.length - 1;
+      const l = document.createElement("label"), inp = document.createElement("input");
+      inp.type = typ; inp.name = nm; inp.value = en[i]; inp.checked = checked.has(en[i]);
+      l.append(inp, document.createTextNode(label));
+      if (isOther) { const o = document.createElement("input"); o.className = "othertext"; o.name = nm + "_other";
+        o.addEventListener("input", () => { if (o.value) inp.checked = true; }); l.appendChild(o); }
+      box.appendChild(l);
+    });
+  });
+  document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = t[el.dataset.ph]);
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  const ml = document.getElementById("mailLink");
+  ml.textContent = FEEDBACK_EMAIL; ml.href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Tabula feedback");
+  document.getElementById("status").textContent = ""; document.getElementById("svStatus").textContent = "";
+}
+const nav = document.getElementById("langs");
+for (const [code, t] of Object.entries(T)) {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.l = code; b.textContent = t._name; b.lang = code;
+  b.addEventListener("click", () => { try { localStorage.setItem("tabula-lang", code); } catch {} apply(code); });
+  nav.appendChild(b);
+}
+apply(pickLang());
+
+const form = document.getElementById("form"), status = document.getElementById("status");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = T[lang], data = new FormData(form);
+  status.className = "status";
+  if (!String(data.get("message")).trim()) { status.textContent = t.needMessage; status.className = "status err"; return; }
+  data.append("language", lang); data.append("form", "feedback"); data.append("_subject", "Tabula feedback: " + data.get("kind"));
+  if (!FORM_ENDPOINT) {
+    const body = ["kind","os","version","name","email"].map(k => k + ": " + (data.get(k) || "")).join("\n") + "\n\n" + data.get("message");
+    location.href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Tabula: " + data.get("kind")) + "&body=" + encodeURIComponent(body);
+    status.textContent = t.mailOpened; return;
+  }
+  const btn = form.querySelector(".send"); btn.disabled = true; btn.textContent = t.sending;
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method:"POST", body:data, headers:{ Accept:"application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); status.textContent = t.sent; status.className = "status ok";
+  } catch { status.textContent = t.failed; status.className = "status err"; }
+  btn.disabled = false; btn.textContent = t.send;
+});
+
+const sv = document.getElementById("survey"), svStatus = document.getElementById("svStatus");
+sv.addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = T[lang], fd = new FormData(sv), data = new FormData();
+  for (const k of ["uses","favorite","real_project","industry"]) data.append(k, fd.getAll(k).join(", "));
+  for (const k of ["uses_other","industry_other","wish","email","_gotcha"]) data.append(k, fd.get(k) || "");
+  data.append("form", "survey"); data.append("language", lang);
+  data.append("_subject", "Tabula survey");
+  if (!FORM_ENDPOINT) {
+    const body = [...data.entries()].filter(([k]) => k[0] !== "_").map(([k,v]) => k + ": " + v).join("\n");
+    location.href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Tabula survey") + "&body=" + encodeURIComponent(body);
+    svStatus.textContent = t.mailOpened; return;
+  }
+  const btn = sv.querySelector(".send"); btn.disabled = true; btn.textContent = t.sending;
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method:"POST", body:data, headers:{ Accept:"application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    sv.reset(); apply(lang); svStatus.textContent = t.svSent; svStatus.className = "status ok";
+  } catch { svStatus.textContent = t.failed; svStatus.className = "status err"; }
+  btn.disabled = false; btn.textContent = t.svSend;
+});
+</script>
+</body>
+</html>
