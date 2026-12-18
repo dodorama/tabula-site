@@ -68,6 +68,7 @@
       <div class="q"><span class="ql" data-t="q2"></span><div class="choices" data-list="q2o" data-name="favorite" data-type="checkbox"></div></div>
       <div class="q"><span class="ql" data-t="q3"></span><div class="choices" data-list="q3o" data-name="real_project" data-type="radio"></div></div>
       <div class="q"><span class="ql" data-t="q6"></span><div class="choices" data-list="q6o" data-name="price" data-type="radio"></div></div>
+      <div class="q"><span class="ql" data-t="q7"></span><div class="choices" data-list="q7o" data-name="pay_model" data-type="radio"></div></div>
       <div class="q"><label class="ql" for="wish" data-t="q4"></label><textarea id="wish" name="wish" style="min-height:90px" data-ph="q4ph"></textarea></div>
       <div class="q"><span class="ql" data-t="q5"></span><div class="choices" data-list="q5o" data-name="industry" data-type="checkbox" data-other="1"></div></div>
       <label for="sv_email"><span data-t="email"></span> <span class="opt" data-t="optional"></span></label>
@@ -121,11 +122,12 @@ const FORM_ENDPOINT = "https://formspree.io/f/xljnwwke";                        
 
 const T = {
   en: { _name:"English",
-    svTitle:"Quick survey (2 minutes)", svIntro:"Six short questions that help us decide what to build next.",
+    svTitle:"Quick survey (2 minutes)", svIntro:"A few short questions that help us decide what to build next.",
     q1:"What do you use for schedules today?", q1o:["Revit schedules","Excel or Google Sheets","Word or InDesign","AutoCAD tables","Bluebeam","Other:"],
     q2:"Which features did you enjoy most?", q2o:["Editing in the table","Templates for new schedules","Schedule and spec book PDFs","Product library","Snapshots and issued sets","Import from Excel or Revit","Working with Claude (AI)"],
     q3:"Would you use Tabula on a real project?", q3o:["Yes, now","Yes, once a few things are added","Not yet"],
     q6:"What would you pay for a ready-to-install version?", q6o:["Free only", "Under $30", "$30–60", "$60–100", "Over $100 per seat", "I'd want an office license"],
+    q7:"How would your office prefer to pay?", q7o:["Per person (one time)", "One license for the whole office", "Yearly subscription", "Not sure"],
     q4:"What one thing would you add or change?", q4ph:"Anything goes",
     q5:"Which industry do you work in?", q5o:["Architecture", "Interior design", "Lighting design", "Construction / general contractor", "MEP engineering", "Specification writing", "FF&E / procurement", "Owner / developer / facilities", "Other:"],
     svEmailPh:"If you'd like us to follow up", svSend:"Send answers", svSent:"Thank you! Your answers were sent.",
@@ -141,11 +143,12 @@ const T = {
     mailTitle:"Prefer email?", mailIntro:"Write to us directly, and attach screenshots if you can.",
     footer:"Tabula is open source, made for architects and interior designers." },
   it: { _name:"Italiano",
-    svTitle:"Sondaggio veloce (2 minuti)", svIntro:"Sei domande brevi che ci aiutano a decidere cosa sviluppare.",
+    svTitle:"Sondaggio veloce (2 minuti)", svIntro:"Poche domande brevi che ci aiutano a decidere cosa sviluppare.",
     q1:"Cosa usi oggi per gli abachi?", q1o:["Abachi di Revit","Excel o Google Fogli","Word o InDesign","Tabelle di AutoCAD","Bluebeam","Altro:"],
     q2:"Quali funzioni ti sono piaciute di più?", q2o:["Modificare nella tabella","Modelli per nuovi abachi","PDF di abachi e capitolati","Libreria prodotti","Snapshot ed emissioni","Importare da Excel o Revit","Lavorare con Claude (IA)"],
     q3:"Useresti Tabula su un progetto reale?", q3o:["Sì, da subito","Sì, quando avrà qualcosa in più","Non ancora"],
     q6:"Quanto pagheresti per una versione pronta da installare?", q6o:["Solo se gratuita", "Meno di 30 $", "30–60 $", "60–100 $", "Più di 100 $ a postazione", "Vorrei una licenza per lo studio"],
+    q7:"Come preferirebbe pagare il tuo studio?", q7o:["A persona (una volta sola)", "Una licenza per tutto lo studio", "Abbonamento annuale", "Non so"],
     q4:"Cosa aggiungeresti o cambieresti?", q4ph:"Qualsiasi cosa",
     q5:"In quale settore lavori?", q5o:["Architettura", "Interior design", "Progettazione illuminotecnica", "Costruzione / impresa", "Ingegneria impiantistica (MEP)", "Redazione di capitolati", "Arredi (FF&E) / acquisti", "Committenza / sviluppo / facility", "Altro:"],
     svEmailPh:"Se vuoi che ti ricontattiamo", svSend:"Invia risposte", svSent:"Grazie! Le risposte sono state inviate.",
@@ -161,11 +164,12 @@ const T = {
     mailTitle:"Preferisci l'email?", mailIntro:"Scrivici direttamente e, se puoi, allega degli screenshot.",
     footer:"Tabula è open source, pensata per architetti e interior designer." },
   es: { _name:"Español",
-    svTitle:"Encuesta rápida (2 minutos)", svIntro:"Seis preguntas cortas que nos ayudan a decidir qué hacer a continuación.",
+    svTitle:"Encuesta rápida (2 minutos)", svIntro:"Unas pocas preguntas cortas que nos ayudan a decidir qué hacer a continuación.",
     q1:"¿Qué usas hoy para las tablas de planificación?", q1o:["Tablas de Revit","Excel o Google Sheets","Word o InDesign","Tablas de AutoCAD","Bluebeam","Otro:"],
     q2:"¿Qué funciones te gustaron más?", q2o:["Editar en la tabla","Plantillas para nuevas tablas","PDF de tablas y pliegos","Biblioteca de productos","Instantáneas y emisiones","Importar desde Excel o Revit","Trabajar con Claude (IA)"],
     q3:"¿Usarías Tabula en un proyecto real?", q3o:["Sí, ya","Sí, cuando tenga algunas cosas más","Todavía no"],
     q6:"¿Cuánto pagarías por una versión lista para instalar?", q6o:["Solo gratis", "Menos de 30 $", "30–60 $", "60–100 $", "Más de 100 $ por puesto", "Querría una licencia de estudio"],
+    q7:"¿Cómo preferiría pagar tu estudio?", q7o:["Por persona (pago único)", "Una licencia para todo el estudio", "Suscripción anual", "No lo sé"],
     q4:"¿Qué añadirías o cambiarías?", q4ph:"Lo que sea",
     q5:"¿En qué sector trabajas?", q5o:["Arquitectura", "Interiorismo", "Diseño de iluminación", "Construcción / contratista", "Ingeniería de instalaciones (MEP)", "Redacción de pliegos", "Mobiliario (FF&E) / compras", "Propiedad / promoción / facilities", "Otro:"],
     svEmailPh:"Si quieres que te contactemos", svSend:"Enviar respuestas", svSent:"¡Gracias! Tus respuestas se han enviado.",
@@ -181,11 +185,12 @@ const T = {
     mailTitle:"¿Prefieres el correo?", mailIntro:"Escríbenos directamente y, si puedes, adjunta capturas de pantalla.",
     footer:"Tabula es de código abierto, pensada para arquitectos e interioristas." },
   ca: { _name:"Català",
-    svTitle:"Enquesta ràpida (2 minuts)", svIntro:"Sis preguntes curtes que ens ajuden a decidir què fer a continuació.",
+    svTitle:"Enquesta ràpida (2 minuts)", svIntro:"Unes poques preguntes curtes que ens ajuden a decidir què fer a continuació.",
     q1:"Què fas servir avui per a les taules de planificació?", q1o:["Taules de Revit","Excel o Google Sheets","Word o InDesign","Taules d'AutoCAD","Bluebeam","Altre:"],
     q2:"Quines funcions t'han agradat més?", q2o:["Editar a la taula","Plantilles per a noves taules","PDF de taules i plecs","Biblioteca de productes","Instantànies i emissions","Importar des d'Excel o Revit","Treballar amb Claude (IA)"],
     q3:"Faries servir Tabula en un projecte real?", q3o:["Sí, ja","Sí, quan tingui algunes coses més","Encara no"],
     q6:"Quant pagaries per una versió llesta per instal·lar?", q6o:["Només gratis", "Menys de 30 $", "30–60 $", "60–100 $", "Més de 100 $ per lloc", "Voldria una llicència d'estudi"],
+    q7:"Com preferiria pagar el teu estudi?", q7o:["Per persona (pagament únic)", "Una llicència per a tot l'estudi", "Subscripció anual", "No ho sé"],
     q4:"Què hi afegiries o canviaries?", q4ph:"El que sigui",
     q5:"En quin sector treballes?", q5o:["Arquitectura", "Interiorisme", "Disseny d'il·luminació", "Construcció / contractista", "Enginyeria d'instal·lacions (MEP)", "Redacció de plecs", "Mobiliari (FF&E) / compres", "Propietat / promoció / facilities", "Altre:"],
     svEmailPh:"Si vols que et contactem", svSend:"Envia les respostes", svSent:"Gràcies! Les respostes s'han enviat.",
@@ -201,11 +206,12 @@ const T = {
     mailTitle:"Prefereixes el correu?", mailIntro:"Escriu-nos directament i, si pots, adjunta captures de pantalla.",
     footer:"Tabula és de codi obert, pensada per a arquitectes i interioristes." },
   fr: { _name:"Français",
-    svTitle:"Petit sondage (2 minutes)", svIntro:"Six questions courtes qui nous aident à décider quoi développer ensuite.",
+    svTitle:"Petit sondage (2 minutes)", svIntro:"Quelques questions courtes qui nous aident à décider quoi développer ensuite.",
     q1:"Qu'utilisez-vous aujourd'hui pour vos nomenclatures ?", q1o:["Nomenclatures Revit","Excel ou Google Sheets","Word ou InDesign","Tableaux AutoCAD","Bluebeam","Autre :"],
     q2:"Quelles fonctions avez-vous préférées ?", q2o:["Modifier dans le tableau","Modèles pour nouvelles nomenclatures","PDF de nomenclatures et de cahiers des charges","Bibliothèque de produits","Instantanés et diffusions","Importer depuis Excel ou Revit","Travailler avec Claude (IA)"],
     q3:"Utiliseriez-vous Tabula sur un vrai projet ?", q3o:["Oui, dès maintenant","Oui, avec quelques ajouts","Pas encore"],
     q6:"Combien paieriez-vous pour une version prête à installer ?", q6o:["Gratuit uniquement", "Moins de 30 $", "30–60 $", "60–100 $", "Plus de 100 $ par poste", "Je voudrais une licence pour l'agence"],
+    q7:"Comment votre agence préférerait-elle payer ?", q7o:["Par personne (paiement unique)", "Une licence pour toute l'agence", "Abonnement annuel", "Je ne sais pas"],
     q4:"Que voudriez-vous ajouter ou changer ?", q4ph:"Tout est bienvenu",
     q5:"Dans quel secteur travaillez-vous ?", q5o:["Architecture", "Architecture d'intérieur", "Conception lumière", "Construction / entreprise générale", "Ingénierie fluides (MEP)", "Rédaction de CCTP", "Mobilier (FF&E) / achats", "Maîtrise d'ouvrage / promotion / exploitation", "Autre :"],
     svEmailPh:"Si vous souhaitez une réponse", svSend:"Envoyer les réponses", svSent:"Merci ! Vos réponses ont été envoyées.",
@@ -288,7 +294,7 @@ const sv = document.getElementById("survey"), svStatus = document.getElementById
 sv.addEventListener("submit", async e => {
   e.preventDefault();
   const t = T[lang], fd = new FormData(sv), data = new FormData();
-  for (const k of ["uses","favorite","real_project","price","industry"]) data.append(k, fd.getAll(k).join(", "));
+  for (const k of ["uses","favorite","real_project","price","pay_model","industry"]) data.append(k, fd.getAll(k).join(", "));
   for (const k of ["uses_other","industry_other","wish","email","_gotcha"]) data.append(k, fd.get(k) || "");
   data.append("form", "survey"); data.append("language", lang);
   data.append("_subject", "Tabula survey");
