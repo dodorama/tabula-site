@@ -7,9 +7,9 @@
 <meta name="description" content="Thank you for testing Tabula. Report a problem or ask a question.">
 <link rel="icon" href="icon.png">
 <style>
-  :root { --accent:#2f5d8a; --accent-hover:#284f75; --bg:#f6f6f4; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; }
+  :root { --accent:#2f5d8a; --accent-hover:#284f75; --bg:#f6f6f4; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; --warn-bg:#fdf6e3; --warn-line:#e6d3a1; }
   @media (prefers-color-scheme: dark) {
-    :root { --accent:#6f9fd0; --accent-hover:#88b2dc; --bg:#1b1b1d; --card:#252528; --text:#ececee; --muted:#a0a0a6; --line:#38383c; }
+    :root { --accent:#6f9fd0; --accent-hover:#88b2dc; --bg:#1b1b1d; --card:#252528; --text:#ececee; --muted:#a0a0a6; --line:#38383c; --warn-bg:#38301c; --warn-line:#5e5130; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
@@ -53,6 +53,8 @@
   .dl a { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; border-radius:8px; padding:11px 18px; }
   .dl a:hover { background:var(--accent-hover); }
   .dl small { display:block; font-weight:400; opacity:.85; font-size:13px; }
+  .warn { border:1px solid var(--warn-line); background:var(--warn-bg); border-radius:8px; padding:12px 14px; margin:0 0 14px; font-size:15px; }
+  .warn p { margin:4px 0 0; }
   .note { font-size:14px; color:var(--muted); margin:6px 0 0; }
 </style>
 </head>
@@ -70,9 +72,9 @@
     <p data-t="dlIntro"></p>
     <div class="dl">
       <a href="https://github.com/dodorama/tabula-site/releases/latest/download/Tabula-mac-apple-silicon.dmg"><span data-t="dlMac"></span><small data-t="dlMacSub"></small></a>
-      <!-- Windows download hidden until 0.9 (the 0.8.1 setup was flagged by Defender). To bring it back, uncomment this line and restore the dlWinNote texts.
-      <a href="https://github.com/dodorama/tabula-site/releases/latest/download/Tabula-windows-setup.exe"><span data-t="dlWin"></span><small data-t="dlWinSub"></small></a> -->
+      <a href="https://github.com/dodorama/tabula-site/releases/latest/download/Tabula-windows-setup.exe"><span data-t="dlWin"></span><small data-t="dlWinSub"></small></a>
     </div>
+    <div class="warn"><strong data-t="testTitle"></strong><p data-t="testBackup"></p><p data-t="testAlone"></p></div>
     <p class="note" data-t="dlMacNote"></p>
     <p class="note" data-t="dlWinNote"></p>
   </section>
@@ -139,12 +141,12 @@ const FORM_ENDPOINT = "https://formspree.io/f/xljnwwke";                        
 
 const T = {
   en: { _name:"English",
-    dlTitle:"Download Tabula 0.8.1", dlIntro:"A test version for Mac and Windows.", dlMac:"Download for Mac", dlMacSub:"Apple Silicon (M1 or newer)", dlWin:"Download for Windows", dlWinSub:"64-bit", dlMacNote:"Mac: the app isn't signed yet. If macOS won't open it, go to System Settings › Privacy & Security and click Open Anyway.", dlWinNote:"Windows: a new version is coming soon.",
+    dlTitle:"Download Tabula 0.9", dlIntro:"For Mac and Windows.", dlMac:"Download for Mac", dlMacSub:"Apple Silicon (M1 or newer)", dlWin:"Download for Windows", dlWinSub:"64-bit", testTitle:"This is a test version", testBackup:"Keep a backup of every project you care about: copy the whole project folder to another place from time to time, and always before you install a new version.", testAlone:"For now, please test on your own, not with two people working in the same project.", dlMacNote:"Mac: the app isn't signed yet, so the first time macOS says it can't verify Tabula. Close that message without moving the app to the Trash, go to System Settings › Privacy & Security, scroll down and click Open Anyway.", dlWinNote:"Windows: the setup isn't signed yet. If a blue SmartScreen warning appears, click More info › Run anyway.",
     svTitle:"Quick survey (2 minutes)", svIntro:"A few short questions that help us decide what to build next.",
     q1:"What do you use for schedules today?", q1o:["Revit schedules","Excel or Google Sheets","Word or InDesign","AutoCAD tables","Bluebeam","Other:"],
-    q2:"Which features did you enjoy most?", q2o:["Editing in the table","Templates for new schedules","Schedule and spec book PDFs","Product library","Snapshots and issued sets","Import from Excel or Revit","Working with Claude (AI)"],
+    q2:"Which features did you enjoy most?", q2o:["Editing in the table","Templates for new schedules","Import from Excel or PDF","Schedule and spec book PDFs","Picture cards for clients (PDF)","Highlighting rows and cells","Totals and calculated columns","Product library","Snapshots and issues","Working with an AI app (Claude, ChatGPT)"],
     q3:"Would you use Tabula on a real project?", q3o:["Yes, now","Yes, once a few things are added","Not yet"],
-    q6:"What would you pay for a ready-to-install version?", q6o:["Free only", "Under $30", "$30–60", "$60–100", "Over $100 per seat", "I'd want an office license"],
+    q6:"What would you pay for the finished version of Tabula?", q6o:["Free only", "Under $30", "$30–60", "$60–100", "Over $100 per seat", "I'd want an office license"],
     q7:"How would your office prefer to pay?", q7o:["Per person (one time)", "One license for the whole office", "Yearly subscription", "Not sure"],
     q4:"What one thing would you add or change?", q4ph:"Anything goes",
     q5:"Which industry do you work in?", q5o:["Architecture", "Interior design", "Lighting design", "Construction / general contractor", "MEP engineering", "Specification writing", "FF&E / procurement", "Owner / developer / facilities", "Other:"],
@@ -155,18 +157,18 @@ const T = {
     kind:"What is it about?", kindBug:"Something isn't working", kindQuestion:"A question", kindIdea:"An idea or suggestion",
     message:"Message", messagePh:"What happened, and what did you expect? Steps to repeat it help a lot.",
     name:"Name", email:"Email", emailPh:"So we can reply", optional:"(optional)",
-    os:"Computer", other:"Other", version:"Tabula version", versionPh:"e.g. 0.7.1 (Tabula › About)",
+    os:"Computer", other:"Other", version:"Tabula version", versionPh:"e.g. 0.9.0 (in About Tabula)",
     send:"Send", sending:"Sending…", sent:"Thank you! Your message was sent.", failed:"Sorry, it didn't send. Please email us instead.",
     needMessage:"Please write a message first.", mailOpened:"Your email app should open with the message ready to send.",
     mailTitle:"Prefer email?", mailIntro:"Write to us directly, and attach screenshots if you can.",
     footer:"Tabula is made for architects and interior designers." },
   it: { _name:"Italiano",
-    dlTitle:"Scarica Tabula 0.8.1", dlIntro:"Una versione di prova per Mac e Windows.", dlMac:"Scarica per Mac", dlMacSub:"Apple Silicon (M1 o successivi)", dlWin:"Scarica per Windows", dlWinSub:"64 bit", dlMacNote:"Mac: l'app non è ancora firmata. Se macOS non la apre, vai in Impostazioni di Sistema › Privacy e sicurezza e fai clic su Apri comunque.", dlWinNote:"Windows: una nuova versione arriva presto.",
+    dlTitle:"Scarica Tabula 0.9", dlIntro:"Per Mac e Windows.", dlMac:"Scarica per Mac", dlMacSub:"Apple Silicon (M1 o successivi)", dlWin:"Scarica per Windows", dlWinSub:"64 bit", testTitle:"Questa è una versione di prova", testBackup:"Fai un backup dei progetti importanti: ogni tanto copia l'intera cartella del progetto in un altro posto, e fallo sempre prima di installare una nuova versione.", testAlone:"Per ora prova Tabula per conto tuo, non in due sullo stesso progetto.", dlMacNote:"Mac: l'app non è ancora firmata, quindi la prima volta macOS dice che non può verificare Tabula. Chiudi il messaggio senza spostare l'app nel Cestino, vai in Impostazioni di Sistema › Privacy e sicurezza, scorri in basso e fai clic su Apri comunque.", dlWinNote:"Windows: il programma di installazione non è ancora firmato. Se compare l'avviso blu di SmartScreen, fai clic su Ulteriori informazioni › Esegui comunque.",
     svTitle:"Sondaggio veloce (2 minuti)", svIntro:"Poche domande brevi che ci aiutano a decidere cosa sviluppare.",
     q1:"Cosa usi oggi per gli abachi?", q1o:["Abachi di Revit","Excel o Google Fogli","Word o InDesign","Tabelle di AutoCAD","Bluebeam","Altro:"],
-    q2:"Quali funzioni ti sono piaciute di più?", q2o:["Modificare nella tabella","Modelli per nuovi abachi","PDF di abachi e capitolati","Libreria prodotti","Snapshot ed emissioni","Importare da Excel o Revit","Lavorare con Claude (IA)"],
+    q2:"Quali funzioni ti sono piaciute di più?", q2o:["Modificare nella tabella","Modelli per nuovi abachi","Importare da Excel o PDF","PDF di abachi e capitolati","Schede con immagini per i clienti (PDF)","Evidenziare righe e celle","Totali e colonne calcolate","Libreria prodotti","Istantanee ed emissioni","Lavorare con un'app di IA (Claude, ChatGPT)"],
     q3:"Useresti Tabula su un progetto reale?", q3o:["Sì, da subito","Sì, quando avrà qualcosa in più","Non ancora"],
-    q6:"Quanto pagheresti per una versione pronta da installare?", q6o:["Solo se gratuita", "Meno di 30 $", "30–60 $", "60–100 $", "Più di 100 $ a postazione", "Vorrei una licenza per lo studio"],
+    q6:"Quanto pagheresti per la versione finita di Tabula?", q6o:["Solo se gratuita", "Meno di 30 $", "30–60 $", "60–100 $", "Più di 100 $ a postazione", "Vorrei una licenza per lo studio"],
     q7:"Come preferirebbe pagare il tuo studio?", q7o:["A persona (una volta sola)", "Una licenza per tutto lo studio", "Abbonamento annuale", "Non so"],
     q4:"Cosa aggiungeresti o cambieresti?", q4ph:"Qualsiasi cosa",
     q5:"In quale settore lavori?", q5o:["Architettura", "Interior design", "Progettazione illuminotecnica", "Costruzione / impresa", "Ingegneria impiantistica (MEP)", "Redazione di capitolati", "Arredi (FF&E) / acquisti", "Committenza / sviluppo / facility", "Altro:"],
@@ -177,18 +179,18 @@ const T = {
     kind:"Di cosa si tratta?", kindBug:"Qualcosa non funziona", kindQuestion:"Una domanda", kindIdea:"Un'idea o un suggerimento",
     message:"Messaggio", messagePh:"Cosa è successo e cosa ti aspettavi? I passaggi per ripeterlo aiutano molto.",
     name:"Nome", email:"Email", emailPh:"Per poterti rispondere", optional:"(facoltativo)",
-    os:"Computer", other:"Altro", version:"Versione di Tabula", versionPh:"es. 0.7.1 (Tabula › Informazioni)",
+    os:"Computer", other:"Altro", version:"Versione di Tabula", versionPh:"es. 0.9.0 (in Informazioni su Tabula)",
     send:"Invia", sending:"Invio…", sent:"Grazie! Il messaggio è stato inviato.", failed:"Spiacenti, l'invio non è riuscito. Scrivici per email.",
     needMessage:"Scrivi prima un messaggio.", mailOpened:"Dovrebbe aprirsi la tua app email con il messaggio pronto.",
     mailTitle:"Preferisci l'email?", mailIntro:"Scrivici direttamente e, se puoi, allega degli screenshot.",
     footer:"Tabula è pensata per architetti e interior designer." },
   es: { _name:"Español",
-    dlTitle:"Descargar Tabula 0.8.1", dlIntro:"Una versión de prueba para Mac y Windows.", dlMac:"Descargar para Mac", dlMacSub:"Apple Silicon (M1 o posterior)", dlWin:"Descargar para Windows", dlWinSub:"64 bits", dlMacNote:"Mac: la app aún no está firmada. Si macOS no la abre, ve a Ajustes del Sistema › Privacidad y seguridad y haz clic en Abrir igualmente.", dlWinNote:"Windows: muy pronto habrá una nueva versión.",
+    dlTitle:"Descargar Tabula 0.9", dlIntro:"Para Mac y Windows.", dlMac:"Descargar para Mac", dlMacSub:"Apple Silicon (M1 o posterior)", dlWin:"Descargar para Windows", dlWinSub:"64 bits", testTitle:"Esta es una versión de prueba", testBackup:"Guarda una copia de seguridad de cada proyecto que te importe: copia de vez en cuando toda la carpeta del proyecto a otro lugar, y siempre antes de instalar una versión nueva.", testAlone:"Por ahora, prueba Tabula por tu cuenta, no con dos personas en el mismo proyecto.", dlMacNote:"Mac: la app aún no está firmada, así que la primera vez macOS dice que no puede verificar Tabula. Cierra ese mensaje sin mover la app a la Papelera, ve a Ajustes del Sistema › Privacidad y seguridad, baja y haz clic en Abrir igualmente.", dlWinNote:"Windows: el instalador aún no está firmado. Si aparece el aviso azul de SmartScreen, haz clic en Más información › Ejecutar de todas formas.",
     svTitle:"Encuesta rápida (2 minutos)", svIntro:"Unas pocas preguntas cortas que nos ayudan a decidir qué hacer a continuación.",
     q1:"¿Qué usas hoy para las tablas de planificación?", q1o:["Tablas de Revit","Excel o Google Sheets","Word o InDesign","Tablas de AutoCAD","Bluebeam","Otro:"],
-    q2:"¿Qué funciones te gustaron más?", q2o:["Editar en la tabla","Plantillas para nuevas tablas","PDF de tablas y pliegos","Biblioteca de productos","Instantáneas y emisiones","Importar desde Excel o Revit","Trabajar con Claude (IA)"],
+    q2:"¿Qué funciones te gustaron más?", q2o:["Editar en la tabla","Plantillas para nuevas tablas","Importar desde Excel o PDF","PDF de tablas y pliegos","Fichas con imágenes para clientes (PDF)","Resaltar filas y celdas","Totales y columnas calculadas","Biblioteca de productos","Instantáneas y emisiones","Trabajar con una app de IA (Claude, ChatGPT)"],
     q3:"¿Usarías Tabula en un proyecto real?", q3o:["Sí, ya","Sí, cuando tenga algunas cosas más","Todavía no"],
-    q6:"¿Cuánto pagarías por una versión lista para instalar?", q6o:["Solo gratis", "Menos de 30 $", "30–60 $", "60–100 $", "Más de 100 $ por puesto", "Querría una licencia de estudio"],
+    q6:"¿Cuánto pagarías por la versión terminada de Tabula?", q6o:["Solo gratis", "Menos de 30 $", "30–60 $", "60–100 $", "Más de 100 $ por puesto", "Querría una licencia de estudio"],
     q7:"¿Cómo preferiría pagar tu estudio?", q7o:["Por persona (pago único)", "Una licencia para todo el estudio", "Suscripción anual", "No lo sé"],
     q4:"¿Qué añadirías o cambiarías?", q4ph:"Lo que sea",
     q5:"¿En qué sector trabajas?", q5o:["Arquitectura", "Interiorismo", "Diseño de iluminación", "Construcción / contratista", "Ingeniería de instalaciones (MEP)", "Redacción de pliegos", "Mobiliario (FF&E) / compras", "Propiedad / promoción / facilities", "Otro:"],
@@ -199,18 +201,18 @@ const T = {
     kind:"¿De qué se trata?", kindBug:"Algo no funciona", kindQuestion:"Una pregunta", kindIdea:"Una idea o sugerencia",
     message:"Mensaje", messagePh:"¿Qué pasó y qué esperabas? Los pasos para repetirlo ayudan mucho.",
     name:"Nombre", email:"Correo", emailPh:"Para poder responderte", optional:"(opcional)",
-    os:"Ordenador", other:"Otro", version:"Versión de Tabula", versionPh:"p. ej. 0.7.1 (Tabula › Acerca de)",
+    os:"Ordenador", other:"Otro", version:"Versión de Tabula", versionPh:"p. ej. 0.9.0 (en Acerca de Tabula)",
     send:"Enviar", sending:"Enviando…", sent:"¡Gracias! Tu mensaje se ha enviado.", failed:"Lo sentimos, no se pudo enviar. Escríbenos por correo.",
     needMessage:"Escribe primero un mensaje.", mailOpened:"Debería abrirse tu app de correo con el mensaje listo.",
     mailTitle:"¿Prefieres el correo?", mailIntro:"Escríbenos directamente y, si puedes, adjunta capturas de pantalla.",
     footer:"Tabula está pensada para arquitectos e interioristas." },
   ca: { _name:"Català",
-    dlTitle:"Baixa Tabula 0.8.1", dlIntro:"Una versió de prova per a Mac i Windows.", dlMac:"Baixa per a Mac", dlMacSub:"Apple Silicon (M1 o posterior)", dlWin:"Baixa per a Windows", dlWinSub:"64 bits", dlMacNote:"Mac: l'app encara no està signada. Si el macOS no l'obre, ves a Configuració del Sistema › Privadesa i seguretat i fes clic a Obre igualment.", dlWinNote:"Windows: aviat hi haurà una versió nova.",
+    dlTitle:"Baixa Tabula 0.9", dlIntro:"Per a Mac i Windows.", dlMac:"Baixa per a Mac", dlMacSub:"Apple Silicon (M1 o posterior)", dlWin:"Baixa per a Windows", dlWinSub:"64 bits", testTitle:"Aquesta és una versió de prova", testBackup:"Guarda una còpia de seguretat de cada projecte que t'importi: copia de tant en tant tota la carpeta del projecte a un altre lloc, i sempre abans d'instal·lar una versió nova.", testAlone:"De moment, prova Tabula pel teu compte, no amb dues persones al mateix projecte.", dlMacNote:"Mac: l'app encara no està signada, així que la primera vegada el macOS diu que no pot verificar Tabula. Tanca el missatge sense moure l'app a la Paperera, ves a Configuració del Sistema › Privacitat i seguretat, baixa i fes clic a Obre de tota manera.", dlWinNote:"Windows: l'instal·lador encara no està signat. Si apareix l'avís blau de SmartScreen, fes clic a Més informació › Executa igualment.",
     svTitle:"Enquesta ràpida (2 minuts)", svIntro:"Unes poques preguntes curtes que ens ajuden a decidir què fer a continuació.",
     q1:"Què fas servir avui per a les taules de planificació?", q1o:["Taules de Revit","Excel o Google Sheets","Word o InDesign","Taules d'AutoCAD","Bluebeam","Altre:"],
-    q2:"Quines funcions t'han agradat més?", q2o:["Editar a la taula","Plantilles per a noves taules","PDF de taules i plecs","Biblioteca de productes","Instantànies i emissions","Importar des d'Excel o Revit","Treballar amb Claude (IA)"],
+    q2:"Quines funcions t'han agradat més?", q2o:["Editar a la taula","Plantilles per a noves taules","Importar des d'Excel o PDF","PDF de taules i plecs","Fitxes amb imatges per a clients (PDF)","Ressaltar files i cel·les","Totals i columnes calculades","Biblioteca de productes","Instantànies i emissions","Treballar amb una app d'IA (Claude, ChatGPT)"],
     q3:"Faries servir Tabula en un projecte real?", q3o:["Sí, ja","Sí, quan tingui algunes coses més","Encara no"],
-    q6:"Quant pagaries per una versió llesta per instal·lar?", q6o:["Només gratis", "Menys de 30 $", "30–60 $", "60–100 $", "Més de 100 $ per lloc", "Voldria una llicència d'estudi"],
+    q6:"Quant pagaries per la versió acabada de Tabula?", q6o:["Només gratis", "Menys de 30 $", "30–60 $", "60–100 $", "Més de 100 $ per lloc", "Voldria una llicència d'estudi"],
     q7:"Com preferiria pagar el teu estudi?", q7o:["Per persona (pagament únic)", "Una llicència per a tot l'estudi", "Subscripció anual", "No ho sé"],
     q4:"Què hi afegiries o canviaries?", q4ph:"El que sigui",
     q5:"En quin sector treballes?", q5o:["Arquitectura", "Interiorisme", "Disseny d'il·luminació", "Construcció / contractista", "Enginyeria d'instal·lacions (MEP)", "Redacció de plecs", "Mobiliari (FF&E) / compres", "Propietat / promoció / facilities", "Altre:"],
@@ -221,18 +223,18 @@ const T = {
     kind:"De què es tracta?", kindBug:"Alguna cosa no funciona", kindQuestion:"Una pregunta", kindIdea:"Una idea o suggeriment",
     message:"Missatge", messagePh:"Què ha passat i què esperaves? Els passos per repetir-ho ajuden molt.",
     name:"Nom", email:"Correu", emailPh:"Per poder respondre't", optional:"(opcional)",
-    os:"Ordinador", other:"Altre", version:"Versió de Tabula", versionPh:"p. ex. 0.7.1 (Tabula › Quant a)",
+    os:"Ordinador", other:"Altre", version:"Versió de Tabula", versionPh:"p. ex. 0.9.0 (a Quant a Tabula)",
     send:"Envia", sending:"S'està enviant…", sent:"Gràcies! El missatge s'ha enviat.", failed:"Ho sentim, no s'ha pogut enviar. Escriu-nos per correu.",
     needMessage:"Escriu primer un missatge.", mailOpened:"S'hauria d'obrir la teva app de correu amb el missatge a punt.",
     mailTitle:"Prefereixes el correu?", mailIntro:"Escriu-nos directament i, si pots, adjunta captures de pantalla.",
     footer:"Tabula està pensada per a arquitectes i interioristes." },
   fr: { _name:"Français",
-    dlTitle:"Télécharger Tabula 0.8.1", dlIntro:"Une version de test pour Mac et Windows.", dlMac:"Télécharger pour Mac", dlMacSub:"Apple Silicon (M1 ou plus récent)", dlWin:"Télécharger pour Windows", dlWinSub:"64 bits", dlMacNote:"Mac : l'app n'est pas encore signée. Si macOS refuse de l'ouvrir, allez dans Réglages Système › Confidentialité et sécurité et cliquez sur Ouvrir quand même.", dlWinNote:"Windows : une nouvelle version arrive bientôt.",
+    dlTitle:"Télécharger Tabula 0.9", dlIntro:"Pour Mac et Windows.", dlMac:"Télécharger pour Mac", dlMacSub:"Apple Silicon (M1 ou plus récent)", dlWin:"Télécharger pour Windows", dlWinSub:"64 bits", testTitle:"Ceci est une version de test", testBackup:"Gardez une sauvegarde de chaque projet important : copiez de temps en temps tout le dossier du projet à un autre endroit, et toujours avant d'installer une nouvelle version.", testAlone:"Pour l'instant, testez Tabula de votre côté, pas à deux sur le même projet.", dlMacNote:"Mac : l'app n'est pas encore signée, donc la première fois macOS indique qu'il ne peut pas vérifier Tabula. Fermez ce message sans placer l'app dans la corbeille, allez dans Réglages Système › Confidentialité et sécurité, faites défiler vers le bas et cliquez sur Ouvrir quand même.", dlWinNote:"Windows : le programme d'installation n'est pas encore signé. Si l'avertissement bleu SmartScreen apparaît, cliquez sur Informations complémentaires › Exécuter quand même.",
     svTitle:"Petit sondage (2 minutes)", svIntro:"Quelques questions courtes qui nous aident à décider quoi développer ensuite.",
     q1:"Qu'utilisez-vous aujourd'hui pour vos nomenclatures ?", q1o:["Nomenclatures Revit","Excel ou Google Sheets","Word ou InDesign","Tableaux AutoCAD","Bluebeam","Autre :"],
-    q2:"Quelles fonctions avez-vous préférées ?", q2o:["Modifier dans le tableau","Modèles pour nouvelles nomenclatures","PDF de nomenclatures et de cahiers des charges","Bibliothèque de produits","Instantanés et diffusions","Importer depuis Excel ou Revit","Travailler avec Claude (IA)"],
+    q2:"Quelles fonctions avez-vous préférées ?", q2o:["Modifier dans le tableau","Modèles pour nouvelles nomenclatures","Importer depuis Excel ou PDF","PDF de nomenclatures et de cahiers des charges","Fiches avec images pour les clients (PDF)","Surligner des lignes et des cellules","Totaux et colonnes calculées","Bibliothèque de produits","Instantanés et émissions","Travailler avec une app d'IA (Claude, ChatGPT)"],
     q3:"Utiliseriez-vous Tabula sur un vrai projet ?", q3o:["Oui, dès maintenant","Oui, avec quelques ajouts","Pas encore"],
-    q6:"Combien paieriez-vous pour une version prête à installer ?", q6o:["Gratuit uniquement", "Moins de 30 $", "30–60 $", "60–100 $", "Plus de 100 $ par poste", "Je voudrais une licence pour l'agence"],
+    q6:"Combien paieriez-vous pour la version finale de Tabula ?", q6o:["Gratuit uniquement", "Moins de 30 $", "30–60 $", "60–100 $", "Plus de 100 $ par poste", "Je voudrais une licence pour l'agence"],
     q7:"Comment votre agence préférerait-elle payer ?", q7o:["Par personne (paiement unique)", "Une licence pour toute l'agence", "Abonnement annuel", "Je ne sais pas"],
     q4:"Que voudriez-vous ajouter ou changer ?", q4ph:"Tout est bienvenu",
     q5:"Dans quel secteur travaillez-vous ?", q5o:["Architecture", "Architecture d'intérieur", "Conception lumière", "Construction / entreprise générale", "Ingénierie fluides (MEP)", "Rédaction de CCTP", "Mobilier (FF&E) / achats", "Maîtrise d'ouvrage / promotion / exploitation", "Autre :"],
@@ -243,7 +245,7 @@ const T = {
     kind:"De quoi s'agit-il ?", kindBug:"Quelque chose ne fonctionne pas", kindQuestion:"Une question", kindIdea:"Une idée ou une suggestion",
     message:"Message", messagePh:"Que s'est-il passé et qu'attendiez-vous ? Les étapes pour le reproduire aident beaucoup.",
     name:"Nom", email:"E-mail", emailPh:"Pour pouvoir vous répondre", optional:"(facultatif)",
-    os:"Ordinateur", other:"Autre", version:"Version de Tabula", versionPh:"ex. 0.7.1 (Tabula › À propos)",
+    os:"Ordinateur", other:"Autre", version:"Version de Tabula", versionPh:"ex. 0.9.0 (dans À propos de Tabula)",
     send:"Envoyer", sending:"Envoi…", sent:"Merci ! Votre message a été envoyé.", failed:"Désolé, l'envoi a échoué. Écrivez-nous par e-mail.",
     needMessage:"Écrivez d'abord un message.", mailOpened:"Votre app de messagerie devrait s'ouvrir avec le message prêt.",
     mailTitle:"Vous préférez l'e-mail ?", mailIntro:"Écrivez-nous directement et joignez des captures d'écran si possible.",
